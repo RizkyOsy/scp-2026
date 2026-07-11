@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Filament\Admin\Resources\AppointmentResource\Api\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class UpdateAppointmentRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+			'patient_id' => 'required',
+			'doctor_id' => 'required',
+			'department_id' => 'required',
+			'schedule_at' => 'required',
+			'status' => 'required',
+			'notes' => 'required|string'
+		];
+    }
+}
