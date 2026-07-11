@@ -2,45 +2,45 @@
 
 namespace App\Providers;
 
-use App\Policies\ActivityPolicy;
-use Filament\Actions\MountableAction;
-use Filament\Notifications\Livewire\Notifications;
-use Filament\Notifications\Notification;
-use Filament\Pages\Page;
-use Filament\Support\Enums\Alignment;
-use Filament\Support\Enums\VerticalAlignment;
-use Illuminate\Support\Facades\Gate;
+use App\Models\Appointment;
+use App\Models\Department;
+use App\Models\Doctor;
+use App\Models\LabRequest;
+use App\Models\LabResult;
+use App\Models\MedicalRecord;
+use App\Models\Medicine;
+use App\Models\Patient;
+use App\Models\Prescription;
+use App\Models\PrescriptionItem;
+use App\Models\RecordAttachment;
+use App\Models\User;
+use App\Models\Visit;
+use App\Models\VitalSign;
+use App\Observers\AuditLogObserver;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Validation\ValidationException;
-use Spatie\Activitylog\Models\Activity;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        Gate::policy(Activity::class, ActivityPolicy::class);
-        Page::formActionsAlignment(Alignment::Right);
-        Notifications::alignment(Alignment::End);
-        Notifications::verticalAlignment(VerticalAlignment::End);
-        Page::$reportValidationErrorUsing = function (ValidationException $exception) {
-            Notification::make()
-                ->title($exception->getMessage())
-                ->danger()
-                ->send();
-        };
-        MountableAction::configureUsing(function (MountableAction $action) {
-            $action->modalFooterActionsAlignment(Alignment::Right);
-        });
+        User::observe(AuditLogObserver::class);
+        Department::observe(AuditLogObserver::class);
+        Doctor::observe(AuditLogObserver::class);
+        Patient::observe(AuditLogObserver::class);
+        Medicine::observe(AuditLogObserver::class);
+        Appointment::observe(AuditLogObserver::class);
+        Visit::observe(AuditLogObserver::class);
+        VitalSign::observe(AuditLogObserver::class);
+        MedicalRecord::observe(AuditLogObserver::class);
+        Prescription::observe(AuditLogObserver::class);
+        PrescriptionItem::observe(AuditLogObserver::class);
+        LabRequest::observe(AuditLogObserver::class);
+        LabResult::observe(AuditLogObserver::class);
+        RecordAttachment::observe(AuditLogObserver::class);
     }
 }
