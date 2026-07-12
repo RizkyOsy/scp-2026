@@ -176,20 +176,6 @@
                 width: 100%;
             }
 
-            .login-badge {
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-                min-height: 32px;
-                padding: 0 12px;
-                margin-bottom: 16px;
-                border-radius: 999px;
-                color: #006b5f;
-                background: #ccfbf1;
-                font-size: 12px;
-                font-weight: 950;
-            }
-
             .login-title {
                 margin: 0 0 8px;
                 color: #0b1c30;
@@ -204,6 +190,21 @@
                 color: #64748b;
                 font-size: 15px;
                 line-height: 1.7;
+            }
+
+            .alert-success {
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+                padding: 14px 16px;
+                margin-bottom: 18px;
+                border-radius: 18px;
+                color: #065f46;
+                background: #d1fae5;
+                border: 1px solid #a7f3d0;
+                font-size: 13px;
+                line-height: 1.55;
+                font-weight: 800;
             }
 
             .alert-error {
@@ -259,6 +260,11 @@
                 font-weight: 700;
                 outline: none;
                 transition: 0.18s ease;
+            }
+
+            .form-input::placeholder {
+                color: #737686;
+                opacity: 1;
             }
 
             .form-input:focus {
@@ -327,17 +333,6 @@
                 box-shadow: 0 20px 42px rgba(37, 99, 235, 0.32);
             }
 
-            .login-note {
-                margin-top: 20px;
-                padding: 16px;
-                border-radius: 18px;
-                color: #434655;
-                background: #eff4ff;
-                border: 1px solid #d3e4fe;
-                font-size: 13px;
-                line-height: 1.65;
-            }
-
             .register-link-box {
                 margin-top: 16px;
                 padding: 16px;
@@ -373,26 +368,36 @@
 
             @media (max-width: 720px) {
                 .patient-login-modern {
-                    padding: 24px 0 42px;
+                    min-height: auto;
+                    padding: 22px 0 42px;
                 }
 
                 .login-container {
-                    width: min(100% - 28px, 1180px);
+                    width: min(100% - 28px, 560px);
                 }
 
-                .intro-card,
+                .login-grid {
+                    display: block;
+                }
+
+                .intro-card {
+                    display: none !important;
+                }
+
                 .login-card {
+                    min-height: auto;
                     padding: 24px;
                     border-radius: 26px;
                 }
 
-                .intro-title {
-                    font-size: 38px;
-                    letter-spacing: -1.1px;
+                .login-title {
+                    font-size: 28px;
+                    letter-spacing: -0.5px;
                 }
 
-                .benefit-grid {
-                    grid-template-columns: 1fr;
+                .login-subtitle {
+                    margin-bottom: 22px;
+                    font-size: 14px;
                 }
 
                 .form-options {
@@ -425,19 +430,25 @@
                             <div class="benefit-card">
                                 <div class="benefit-icon">📅</div>
                                 <div class="benefit-title">Appointment</div>
-                                <p class="benefit-text">Buat dan pantau jadwal kunjungan melalui portal pasien.</p>
+                                <p class="benefit-text">
+                                    Buat dan pantau jadwal kunjungan melalui portal pasien.
+                                </p>
                             </div>
 
                             <div class="benefit-card">
                                 <div class="benefit-icon">🩺</div>
                                 <div class="benefit-title">Riwayat Kunjungan</div>
-                                <p class="benefit-text">Lihat data pemeriksaan dan riwayat pelayanan sebelumnya.</p>
+                                <p class="benefit-text">
+                                    Lihat data pemeriksaan dan riwayat pelayanan sebelumnya.
+                                </p>
                             </div>
 
                             <div class="benefit-card">
                                 <div class="benefit-icon">🖨️</div>
                                 <div class="benefit-title">Cetak Ringkasan</div>
-                                <p class="benefit-text">Ringkasan kunjungan dapat dicetak saat dibutuhkan.</p>
+                                <p class="benefit-text">
+                                    Ringkasan kunjungan dapat dicetak saat dibutuhkan.
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -449,13 +460,23 @@
 
                 <div class="login-card">
                     <div class="login-card-inner">
-                        <div class="login-badge">👤 Login Pasien</div>
-
-                        <h2 class="login-title">Masuk ke Portal Pasien</h2>
+                        <h2 class="login-title">
+                            Masuk ke Portal Pasien
+                        </h2>
 
                         <p class="login-subtitle">
                             Gunakan email dan password pasien yang sudah terdaftar pada sistem.
                         </p>
+
+                        @if (session('success'))
+                            <div class="alert-success">
+                                <span>✅</span>
+
+                                <div>
+                                    {{ session('success') }}
+                                </div>
+                            </div>
+                        @endif
 
                         @if ($errors->any())
                             <div class="alert-error">
@@ -473,7 +494,9 @@
                             @csrf
 
                             <div class="form-group">
-                                <label for="email" class="form-label">Email</label>
+                                <label for="email" class="form-label">
+                                    Email
+                                </label>
 
                                 <div class="input-wrap">
                                     <span class="input-icon">✉</span>
@@ -483,7 +506,7 @@
                                         name="email"
                                         type="email"
                                         class="form-input"
-                                        placeholder="patient@hospital.test"
+                                        placeholder="Masukkan email"
                                         value="{{ old('email') }}"
                                         autocomplete="email"
                                         autofocus
@@ -492,12 +515,16 @@
                                 </div>
 
                                 @error('email')
-                                    <div class="form-error">{{ $message }}</div>
+                                    <div class="form-error">
+                                        {{ $message }}
+                                    </div>
                                 @enderror
                             </div>
 
                             <div class="form-group">
-                                <label for="password" class="form-label">Password</label>
+                                <label for="password" class="form-label">
+                                    Password
+                                </label>
 
                                 <div class="input-wrap">
                                     <span class="input-icon">🔒</span>
@@ -514,7 +541,9 @@
                                 </div>
 
                                 @error('password')
-                                    <div class="form-error">{{ $message }}</div>
+                                    <div class="form-error">
+                                        {{ $message }}
+                                    </div>
                                 @enderror
                             </div>
 
@@ -537,14 +566,9 @@
                             </div>
 
                             <button type="submit" class="submit-button">
-                                Login Portal Pasien →
+                                Login
                             </button>
                         </form>
-
-                        <div class="login-note">
-                            Portal ini hanya untuk pasien. Setelah login, Anda dapat membuat appointment,
-                            melihat riwayat kunjungan, dan mencetak ringkasan kunjungan.
-                        </div>
 
                         <div class="register-link-box">
                             Belum punya akun?
